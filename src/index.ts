@@ -214,7 +214,7 @@ server.registerTool(
       "Get monthly Spotify and Netflix plan prices in local currency for a list of 2 letter country codes. One row per plan per country, with the price text as shown and a numeric price.",
     annotations: {
       title: "Get streaming prices by country",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: true,
