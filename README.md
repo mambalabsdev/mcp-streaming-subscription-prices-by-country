@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs Streaming Subscription Prices by Country actor on Apify. Streaming plan prices by country, as rows.
 
+![Streaming Subscription Prices by Country output sample](docs/screenshots/streaming-subscription-prices-by-country.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
