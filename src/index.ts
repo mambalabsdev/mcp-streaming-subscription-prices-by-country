@@ -211,7 +211,7 @@ server.registerTool(
   {
     title: "Get streaming prices by country",
     description:
-      "Get monthly Spotify and Netflix plan prices in local currency for a list of 2 letter country codes. One row per plan per country, with the price text as shown and a numeric price.",
+      "Get monthly Spotify and Netflix plan prices in local currency for a list of 2 letter country codes. One row per plan per country, with the price text as shown, a numeric price, the ISO currency code, and price_usd at the ECB daily reference rate.",
     annotations: {
       title: "Get streaming prices by country",
       readOnlyHint: false,
@@ -223,6 +223,7 @@ server.registerTool(
       countries: z.array(z.string()).optional().describe("2 letter country codes, such as US, DE, IN, BR, or JP. UK and GB both mean the United Kingdom. Up to 250. Each country is read once per service."),
       services: z.array(z.string()).optional().describe("spotify, netflix, or both. Default both. Spotify rows cost less, because Netflix must be read from an address in each country."),
       max_charge_usd: z.number().optional().describe("Optional. The run stops before a charge that would pass this amount. Summary rows are always returned."),
+      convert_to_usd: z.string().optional().describe("yes (default) or no. Adds price_usd next to each local price, converted with the European Central Bank daily reference rate. Currencies the ECB does not quote keep an empty price_usd."),
     },
   },
   async (args) => runActor("tbMroS2Zyn57bW17E", "Streaming Subscription Prices by Country", asActorInput(args as Record<string, unknown>)),

@@ -18,7 +18,7 @@ An MCP server for the Mamba Labs Streaming Subscription Prices by Country actor 
 
 ## What it does
 
-Takes 2 letter country codes and returns Spotify and Netflix monthly plan prices in local currency, one row per plan, with the price text exactly as shown.
+Takes 2 letter country codes and returns Spotify and Netflix monthly plan prices in local currency and in USD at the ECB daily reference rate, one row per plan, with the price text exactly as shown.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
 
@@ -82,6 +82,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `countries` | array | no | 2 letter country codes, such as US, DE, IN, BR, or JP. UK and GB both mean the United Kingdom. Up to 250. Each country is read once per service. |
 | `services` | array | no | spotify, netflix, or both. Default both. Spotify rows cost less, because Netflix must be read from an address in each country. |
 | `max_charge_usd` | number | no | Optional. The run stops before a charge that would pass this amount. Summary rows are always returned. |
+| `convert_to_usd` | string | no | yes (default) or no. Adds `price_usd` from the European Central Bank daily reference rate. |
 
 ## Pricing
 
